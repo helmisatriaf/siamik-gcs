@@ -114,6 +114,10 @@
                </div>
             </form >
 
+            <a href="{{ route('students.export') }}" class="btn btn-success">
+                Export Excel
+            </a>
+
             @if (sizeof($data) == 0 && ($form->type || $form->sort || $form->order || $form->status || $form->search ))
                
             <div class="row h-100 my-5">

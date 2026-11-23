@@ -12,11 +12,10 @@ use App\Models\Roles;
 
 use Illuminate\Http\Request;
 use Exception;
-use Illuminate\Database\Eloquent\Relations\Relation;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Log;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class StudentController extends Controller
 {
@@ -89,6 +88,8 @@ class StudentController extends Controller
          return abort(500, 'Internal server error');
       }
    }
+
+
 
    public function detail($id){
       try {
@@ -605,5 +606,63 @@ class StudentController extends Controller
       } catch (Exception $err) {
          return dd($err);
       }
+   }
+
+   public function export(Request $request)
+   {
+      $filename = 'Data Siswa Great Crystal School Preschool - Secondary Tahun Ajaran ' . session('academic_year') . '.csv';
+
+      $headers = [
+         'Content-Type'        => 'text/csv; charset=UTF-8',
+         'Content-Disposition' => 'attachment; filename="' . $filename . '"',
+         'Cache-Control'       => 'no-store, no-cache',
+      ];
+
+      $callback = function () {
+         $out = fopen('php://output', 'w');
+
+         // BOM supaya Excel membaca UTF-8 dengan benar
+         fwrite($out, "\xEF\xBB\xBF");
+         // Paksa Excel memakai titik koma sebagai pemisah kolom
+         fwrite($out, "sep=;\n");
+
+         fputcsv($out, [
+            'No', 'ID Unik', 'Nama', 'Kelas', 'Jenis Kelamin', 'Agama', 'NISN',
+            'Tempat Lahir', 'Tanggal Lahir', 'ID / Paspor', 'Kewarganegaraan',
+            'Tanggal Registrasi', 'Tempat Penerbitan', 'Tanggal Kadaluarsa', 'Status',
+         ], ';');
+
+         $no = 0;
+
+         Student::with('grade')
+            ->where('is_active', 1)                 // hanya siswa aktif
+            ->orderBy('grade_id', 'asc')
+            ->orderBy('name', 'asc')
+            ->chunk(500, function ($students) use ($out, &$no) {
+               foreach ($students as $s) {
+                  fputcsv($out, [
+                     ++$no,
+                     $s->unique_id,
+                     $s->name,
+                     $s->grade->name ?? '-',
+                     $s->gender,
+                     $s->religion,
+                     $s->nisn ? '="' . $s->nisn . '"' : '',
+                     $s->place_birth,
+                     $s->date_birth,
+                     $s->id_or_passport ? '="' . $s->id_or_passport . '"' : '',
+                     $s->nationality,
+                     $s->date_of_registration,
+                     $s->place_of_issue,
+                     $s->date_exp,
+                     'Aktif',
+                  ], ';');
+               }
+            });
+
+         fclose($out);
+      };
+
+      return new StreamedResponse($callback, 200, $headers);
    }
 }

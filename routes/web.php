@@ -730,6 +730,7 @@ Route::middleware(['auth.login', 'role:superadmin'])->prefix('/superadmin')->gro
    Route::prefix('/list')->group(function () {
       Route::get('/', [StudentController::class, 'index']);
       Route::get('/detail/{id}', [StudentController::class, 'detail']);
+      Route::get('/students/export', [StudentController::class, 'export'])->name('students.export');
    });
 
    Route::prefix('/update')->group(function () {
