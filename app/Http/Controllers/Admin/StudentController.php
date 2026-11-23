@@ -644,7 +644,7 @@ class StudentController extends Controller
                      ++$no,
                      $s->unique_id,
                      $s->name,
-                     $s->grade->name ?? '-',
+                     $s->grade?->name . '-' . $s->grade?->class,
                      $s->gender,
                      $s->religion,
                      $s->nisn ? '="' . $s->nisn . '"' : '',
