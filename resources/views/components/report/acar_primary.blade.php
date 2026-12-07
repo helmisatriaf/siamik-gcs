@@ -95,9 +95,9 @@
                                 <th colspan="9" class="text-center" style="vertical-align : middle;text-align:center;">Major Subjects</th>
                                 <th colspan="7" class="text-center" style="vertical-align : middle;text-align:center;">Minor Subjects</th>
                                 @if ($data['healthEducation'] !== null)
-                                <th colspan="13" class="text-center" style="vertical-align : middle;text-align:center;">Supplementary Subjects</th>
+                                <th colspan="17" class="text-center" style="vertical-align : middle;text-align:center;">Supplementary Subjects</th>
                                 @else
-                                <th colspan="11" class="text-center" style="vertical-align : middle;text-align:center;">Supplementary Subjects</th>
+                                <th colspan="15" class="text-center" style="vertical-align : middle;text-align:center;">Supplementary Subjects</th>
                                 @endif
                                 <th class="text-center">Academic</th>
                                 <th rowspan="3" class="text-center" style="width: 25%;vertical-align : middle;text-align:center;">Remarks</th>
@@ -124,6 +124,8 @@
                                 <td class="text-center" colspan="2">FL</td>
                                 <td class="text-center" colspan="2">A/C</td>
                                 <td class="text-center" colspan="2">Character Building</td>
+                                <td class="text-center" colspan="2">General Knowledge</td>
+                                <td class="text-center" colspan="2">Global Citizenship</td>
                                 @if ($data['healthEducation'] !== null)
                                 <td class="text-center" colspan="2">HE</td>
                                 @else
@@ -168,6 +170,10 @@
                                 <td class="text-center">Grs</td>
                                 <td class="text-center">Mks</td>
                                 <td class="text-center">Grs</td>
+                                <td class="text-center">Mks</td>
+                                <td class="text-center">Grs</td>
+                                <td class="text-center">Mks</td>
+                                <td class="text-center">Grs</td>
                                 @if ($data['healthEducation'] !== null)
                                 <td class="text-center">Mks</td>
                                 <td class="text-center">Grs</td>
@@ -202,6 +208,9 @@
                                                 15 => ['mks' => null, 'grs' => null], // A/C
                                                 16 => ['mks' => null, 'grs' => null], // CB
                                                 19 => ['mks' => null, 'grs' => null], // HE
+                                                131 => ['mks' => null, 'grs' => null], // General Knowledge
+                                                147 => ['mks' => null, 'grs' => null], // Global Citizenship
+
                                             ];
                                         @endphp
             
@@ -229,12 +238,12 @@
                                         <td style="background-color:beige;" class="text-center">{{ $dt['percent_minorSubjects'] }}</td>
             
                                         @if ($data['healthEducation'] !== null)
-                                        @foreach ([18, 6, 62, 15, 16, 19] as $subject_id)
+                                        @foreach ([18, 6, 62, 15, 16, 19, 131, 147] as $subject_id)
                                             <td class="text-center {{ $subjects[$subject_id]['mks'] < 70 ? 'text-danger text-bold' : '' }}">{{ $subjects[$subject_id]['mks'] }}</td>
                                             <td class="text-center">{{ $subjects[$subject_id]['grs'] }}</td>
                                         @endforeach
                                         @else    
-                                        @foreach ([18, 6, 62, 15, 16] as $subject_id)
+                                        @foreach ([18, 6, 62, 15, 16, 131, 147] as $subject_id)
                                             <td class="text-center {{ $subjects[$subject_id]['mks'] < 70 ? 'text-danger text-bold' : '' }}">{{ $subjects[$subject_id]['mks'] }}</td>
                                             <td class="text-center">{{ $subjects[$subject_id]['grs'] }}</td>
                                         @endforeach

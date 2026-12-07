@@ -92,7 +92,7 @@
                             <th rowspan="3" class="text-center" style="vertical-align : middle;text-align:center;">First Name</th>
                             <th colspan="9" class="text-center" style="vertical-align : middle;text-align:center;">Major Subjects</th>
                             <th colspan="9" class="text-center" style="vertical-align : middle;text-align:center;">Minor Subjects</th>
-                            <th colspan="11" class="text-center" style="vertical-align : middle;text-align:center;">Supplementary Subjects</th>
+                            <th colspan="13" class="text-center" style="vertical-align : middle;text-align:center;">Supplementary Subjects</th>
                             <th class="text-center">Academic</th>
                             <th rowspan="3" class="text-center" style="width:15%;vertical-align : middle;text-align:center;">Comment</th>
                         </tr>
@@ -119,6 +119,7 @@
                             <td class="text-center" colspan="2">A/D</td>
                             <td class="text-center" colspan="2">CB</td>
                             <td class="text-center" colspan="2">FL</td>
+                            <td class="text-center" colspan="2">Global Citizenship</td>
                             <td style="background-color:beige;" class="text-center">Avg</td>
                             <!-- END SUPPLEMENTARY SUBJECTS -->
         
@@ -151,6 +152,8 @@
                             <!-- END MINOR SUBJECTS -->
                             
                             <!-- SUPPLEMENTARY SUBJECTS -->
+                            <td class="text-center">Mks</td>
+                            <td class="text-center">Grs</td>
                             <td class="text-center">Mks</td>
                             <td class="text-center">Grs</td>
                             <td class="text-center">Mks</td>
@@ -196,7 +199,7 @@
                                     @endforeach
                                     <td style="background-color:beige;" class="text-center">{{ $dt['percent_minorSubjects'] }}</td>
         
-                                    @foreach ([18, 6, 33, 16, 62] as $subjectId)
+                                    @foreach ([18, 6, 33, 16, 62, 147] as $subjectId)
                                         <td class="text-center {{ $subjectScores[$subjectId]['final_score'] < 70 ? 'text-danger text-bold' : '' }}">{{ $subjectScores[$subjectId]['final_score'] }}</td>
                                         <td class="text-center">{{ $subjectScores[$subjectId]['grades'] }}</td>
                                     @endforeach
