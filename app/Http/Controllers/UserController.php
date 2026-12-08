@@ -161,7 +161,7 @@ class UserController extends Controller
             $nowTime = date('H:i'); // contoh output: 09:32
 
             $allowStart = "07:00";
-            $allowEnd   = "15:05";
+            $allowEnd   = "10:00";
 
             $isWithinTime = ($nowTime >= $allowStart && $nowTime <= $allowEnd);
 
