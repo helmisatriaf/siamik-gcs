@@ -1221,6 +1221,8 @@ class ReportController extends Controller
                 $majorSubjectsScores = $scores->whereIn('subject_id', $majorSubject)->pluck('final_score');
                 $minorSubjectsScores = $scores->whereIn('subject_id', $minorSubject)->pluck('final_score');
                 $supplementarySubjectsScores = $scores->whereIn('subject_id', $supplementarySubject)->pluck('final_score');
+
+                // dd($supplementarySubject);
                 $sortedScores = $scores->sortBy('subject_id');
 
                 return [
@@ -1254,6 +1256,12 @@ class ReportController extends Controller
                 ->where('subject_id', $healthEducation)
                 ->first();
 
+            // dd($checkHE);
+
+            $majorIds         = Major_subject::pluck('subject_id')->toArray();
+            $minorIds         = Minor_subject::pluck('subject_id')->toArray();
+            $supplementaryIds = Supplementary_subject::pluck('subject_id')->toArray();
+
             $data = [
                 'grade' => $grade,
                 'students' => $scoresByStudent,
@@ -1261,8 +1269,16 @@ class ReportController extends Controller
                 'semester' => $semester,
                 'status' => $status,
                 'healthEducation' => $checkHE,
+                'majorSubject'         => $majorIds,
+                'minorSubject'         => $minorIds,
+                'supplementarySubject' => $supplementaryIds,
+                'subjects'             => collect(array_merge($majorIds, $minorIds, $supplementaryIds))
+                    ->unique()
+                    ->mapWithKeys(fn ($id) => [$id => ['mks' => null, 'grs' => null]])
+                    ->all(),
             ];
 
+            // dd($data);
             return view('components.report.acar_primary')->with('data', $data);
         } catch (Exception $err) {
             dd($err);
@@ -1487,8 +1503,6 @@ class ReportController extends Controller
                 'semester' => $semester,
                 'status' => $status,
             ];
-
-            // dd($data);
 
             return view('components.report.sooa_primary')->with('data', $data);
         } catch (Exception $err) {
@@ -3254,7 +3268,7 @@ class ReportController extends Controller
                     $scoreHomework      = round($homework->avg() * 0.1);
                     $scoreExercise      = round($exercise->avg() * 0.1);
                     $percentMid         = round($mid->avg() * 0.2);
-                    $percentMidTerm     = round($midTerm->avg() * 0.2);
+                    $percentMidTerm     = round($midTerm->avg() * 0.25);
                     $percentFE          = round($finalExamScores->avg() * 0.35);
 
                     // dd($homework);
@@ -5713,7 +5727,9 @@ class ReportController extends Controller
                         'Health Education',
                         'IT',
                         'English',
-                        'Chinese'
+                        'Chinese',
+                        'General Knowledge',
+                        'Global Citizenship'
                     ];
                 } else {
                     $order = [
@@ -5728,7 +5744,9 @@ class ReportController extends Controller
                         'PE',
                         'IT',
                         'English',
-                        'Chinese'
+                        'Chinese',
+                        'General Knowledge',
+                        'Global Citizenship'
                     ];
                 }
 
@@ -5759,6 +5777,7 @@ class ReportController extends Controller
                     'IT',
                     'English',
                     'Chinese',
+                    'Global Citizenship'
                 ];
 
                 $ecaData = Student_eca::where('student_ecas.student_id', $id)
@@ -7899,11 +7918,11 @@ class ReportController extends Controller
             $pdf->loadView(
                 'components.report.pdf.mid_semester-pdf',
                 $data
-            )->setPaper('a5', 'portrait');
-
-            $pdfContent = $pdf->output();
-
-            return response($pdfContent, 200)
+                )->setPaper('a5', 'portrait');
+                
+                $pdfContent = $pdf->output();
+                
+                return response($pdfContent, 200)
                 ->header('Content-Type', 'application/pdf')
                 ->header(
                     'Content-Disposition',
@@ -7916,8 +7935,9 @@ class ReportController extends Controller
                 ->header('Pragma', 'no-cache')
                 ->header('Expires', '0');
             // return view('components.report.pdf.mid_semester-pdf-viewonly', $data);
-
+            
             return $pdf->stream($data['student']->student_name . '_midsemester' . $semester . '.pdf');
+
         } catch (Exception $err) {
             dd($err);
         }
