@@ -4169,6 +4169,8 @@ class ReportController extends Controller
                 ->orderBy('students.name', 'asc')
                 ->get();
 
+            // dd($results);
+
             $student = Grade::join('students', 'students.grade_id', '=', 'grades.id')
                 ->where('grades.id', $gradeId)
                 ->where('students.is_active', true)
@@ -4185,13 +4187,7 @@ class ReportController extends Controller
                 ->select('student_monthly_activities.*', 'monthly_activities.name as name_activity')
                 ->get();
 
-            $studentMonthlyActivity = Student_Monthly_Activity::join('students', 'students.id', '=', 'student_monthly_activities.student_id')
-                ->join('monthly_activities', 'monthly_activities.id', '=', 'student_monthly_activities.monthly_activity_id')
-                ->where('student_monthly_activities.grade_id', $gradeId)
-                ->where('student_monthly_activities.semester', $semester)
-                ->where('student_monthly_activities.academic_year', $academic_year)
-                ->select('student_monthly_activities.*', 'monthly_activities.name as name_activity')
-                ->get();
+            // dd($studentMonthlyActivity);
 
             $scoresByStudent = $results->groupBy('student_id')->map(function ($scores) use ($studentMonthlyActivity) {
                 $student = $scores->first();
@@ -4247,13 +4243,38 @@ class ReportController extends Controller
                 ->where('class_teacher_id', $classTeacher->teacher_id)
                 ->first();
 
-            $monthly = MonthlyActivity::where('grades', '=', 'lower')->get();
-            $monthlyTitle = MonthlyActivity::where('grades', '=', 'lower')->pluck('name')->toArray();
+            // dd($status);
 
+            $getRangeDateSemester = Master_academic::where('is_use', true)->firstOrFail();
+
+            $startSemester = Carbon::parse($getRangeDateSemester->semester1)->startOfMonth();
+            $endSemester   = Carbon::parse($getRangeDateSemester->end_semester1)->startOfMonth();
+
+            $monthsInRange = [];
+            $current = $startSemester->copy();
+
+            while ($current <= $endSemester) {
+                $monthsInRange[] = $current->format('F');
+                $current->addMonth();
+            }
+    
+            $monthsInRange = array_slice($monthsInRange, -3);
+
+            // Query monthly_activities
+            $monthly = MonthlyActivity::where('grades', '=', 'lower')
+                ->whereIn('month', $monthsInRange)
+                ->where('academic_year', session('academic_year'))
+                ->get();
+            $monthlyTitle = MonthlyActivity::where('grades', '=', 'lower')
+                ->whereIn('month', $monthsInRange)
+                ->where('academic_year', session('academic_year'))
+                ->pluck('name')
+                ->toArray();
+            
             foreach ($monthlyTitle as &$title) {
                 $title = str_replace(' ', '_', trim($title));
             }
-            unset($title); // Hapus referensi untuk menghindari bug
+            unset($title);
 
             // dd($monthlyTitle);
 
@@ -4271,7 +4292,6 @@ class ReportController extends Controller
             ];
 
             // dd($data);
-
             return view('components.report.toddler')->with('data', $data);
         } catch (Exception $err) {
             dd($err);
@@ -4392,17 +4412,20 @@ class ReportController extends Controller
                 ->where('class_teacher_id', $classTeacher->teacher_id)
                 ->first();
 
-            $getRangeDateSemester = Master_academic::where('is_use', true)->first();
-            $startSemester = Carbon::parse($getRangeDateSemester->semester1);
-            $endSemester = Carbon::parse($getRangeDateSemester->end_semester1);
+            $getRangeDateSemester = Master_academic::where('is_use', true)->firstOrFail();
 
-            // Ambil semua nama bulan di antara dua tanggal
+            $startSemester = Carbon::parse($getRangeDateSemester->semester1)->startOfMonth();
+            $endSemester   = Carbon::parse($getRangeDateSemester->end_semester1)->startOfMonth();
+
             $monthsInRange = [];
             $current = $startSemester->copy();
+
             while ($current <= $endSemester) {
-                $monthsInRange[] = $current->format('F'); // 'F' = nama bulan full, contoh: 'July'
+                $monthsInRange[] = $current->format('F');
                 $current->addMonth();
             }
+
+            $monthsInRange = array_slice($monthsInRange, 0, 3);
 
             // Query monthly_activities
             $monthly = MonthlyActivity::where('grades', '=', 'lower')
@@ -6522,26 +6545,39 @@ class ReportController extends Controller
                 ->get();
 
             // $monthlyActivity = MonthlyActivity::where('grades', '=', 'lower')->get();
-            $getRangeDateSemester = Master_academic::where('is_use', true)->first();
-            $startSemester = Carbon::parse($getRangeDateSemester->semester1);
-            $endSemester = Carbon::parse($getRangeDateSemester->end_semester1);
+            $getRangeDateSemester = Master_academic::where('is_use', true)->firstOrFail();
 
-            // Ambil semua nama bulan di antara dua tanggal
+            $startSemester = Carbon::parse($getRangeDateSemester->semester1)->startOfMonth();
+            $endSemester   = Carbon::parse($getRangeDateSemester->end_semester1)->startOfMonth();
+
             $monthsInRange = [];
             $current = $startSemester->copy();
+
             while ($current <= $endSemester) {
-                $monthsInRange[] = $current->format('F'); // 'F' = nama bulan full, contoh: 'July'
+                $monthsInRange[] = $current->format('F');
                 $current->addMonth();
             }
 
+            
+            $monthsInRange = array_slice($monthsInRange, -3);
+
+            // dd($monthsInRange);
             // Query monthly_activities
             $monthlyActivity = MonthlyActivity::where('grades', '=', 'lower')
                 ->whereIn('month', $monthsInRange)
                 ->where('academic_year', session('academic_year'))
                 ->get();
 
+            $monthlyActivityIds = MonthlyActivity::where('grades', 'lower')
+                ->whereIn('month', $monthsInRange)
+                ->where('academic_year', session('academic_year'))
+                ->pluck('id')
+                ->all();
+
+
             $studentMonthlyActivity = Student_Monthly_Activity::join('students', 'students.id', '=', 'student_monthly_activities.student_id')
                 ->join('monthly_activities', 'monthly_activities.id', '=', 'student_monthly_activities.monthly_activity_id')
+                ->whereIn('student_monthly_activities.monthly_activity_id', $monthlyActivityIds)
                 ->where('student_monthly_activities.student_id', $id)
                 ->where('student_monthly_activities.semester', $semester)
                 ->where('student_monthly_activities.academic_year', $academic_year)
