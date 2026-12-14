@@ -2719,10 +2719,12 @@ class ReportController extends Controller
                 ->where('subject_id', $subjectId)
                 ->where('semester', $semester)
                 ->where('academic_year', $academic_year)
-                // ->where('teacher_id', $subjectTeacher->teacher_id)
+                ->where('teacher_id', $subjectTeacher->teacher_id)
                 ->first();
 
-            // dd($status);
+            // dd($status);    
+
+            // dd($gradeId, $subjectId, $semester, $academic_year, $subjectTeacher->teacher_id);
 
             $homework = Type_exam::where('name', '=', 'homework')->value('id');
             $exercise = Type_exam::where('name', '=', 'exercise')->value('id');
@@ -4276,7 +4278,7 @@ class ReportController extends Controller
             }
             unset($title);
 
-            // dd($monthlyTitle);
+            // dd($status);
 
             $data = [
                 'grade' => $grade,
@@ -4961,8 +4963,31 @@ class ReportController extends Controller
                 $monthActivity[] = ucfirst($date->translatedFormat('F'));
             }
 
-            $monthly = MonthlyActivity::where('grades', '=', 'lower')->where('semester', '=', $semester)->where('academic_year', '=', $academic_year)->whereIn('month', $monthActivity)->get();
-            $monthlyTitle = MonthlyActivity::where('grades', '=', 'lower')->where('semester', '=', $semester)->where('academic_year', '=', $academic_year)->whereIn('month', $monthActivity)->pluck('name')->toArray();
+            $getRangeDateSemester = Master_academic::where('is_use', true)->firstOrFail();
+
+            $startSemester = Carbon::parse($getRangeDateSemester->semester1)->startOfMonth();
+            $endSemester   = Carbon::parse($getRangeDateSemester->end_semester1)->startOfMonth();
+
+            $monthsInRange = [];
+            $current = $startSemester->copy();
+
+            while ($current <= $endSemester) {
+                $monthsInRange[] = $current->format('F');
+                $current->addMonth();
+            }
+    
+            $monthsInRange = array_slice($monthsInRange, 0, 3);
+
+            $monthly = MonthlyActivity::where('grades', '=', 'lower')
+                ->where('semester', '=', $semester)
+                ->where('academic_year', '=', $academic_year)
+                ->whereIn('month', $monthsInRange)
+                ->get();
+            $monthlyTitle = MonthlyActivity::where('grades', '=', 'lower')
+                ->where('semester', '=', $semester)
+                ->where('academic_year', '=', $academic_year)
+                ->whereIn('month', $monthsInRange)
+                ->pluck('name')->toArray();
 
             //dd($monthlyTitle);
             foreach ($monthlyTitle as &$title) {
@@ -4970,7 +4995,7 @@ class ReportController extends Controller
             }
             unset($title); // Hapus referensi untuk menghindari bug
 
-            // dd($scoresByStudent);
+            
 
             $data = [
                 'grade' => $grade,
