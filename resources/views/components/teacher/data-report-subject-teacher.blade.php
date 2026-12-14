@@ -43,7 +43,7 @@
                <div class="row">
                   @foreach ($kindergartenGrades as $el)
                      <div class="col-lg-3 col-md-4 col-6">
-                        <div class="small-box bg-light px-2 d-flex flex-column zoom-hover position-relative justify-content-center align-items-center" style="min-height: 110px;">
+                        <div class="small-box px-2 d-flex flex-column zoom-hover position-relative justify-content-center align-items-center" style="min-height: 110px;background-color: #fff3c0;border-radius:12px;">
                            <a href="{{ url('teacher/dashboard/report/detailSubjectKindergarten') . '/' . $el->grade_id . '/' . $el->subject_id }}"
                               class="stretched-link d-flex flex-column p-2 text-center h-100 justify-content-center align-items-center">
                            
