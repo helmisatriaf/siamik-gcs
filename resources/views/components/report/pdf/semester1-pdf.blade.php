@@ -148,8 +148,8 @@ $grade_name = $student->grade_name;
                     <td style="text-align:right;border: 1px solid black;padding-right:4px;border-left: solid 1px black;" colspan="2">Serial:</td>
                     <td style="border: 1px solid black;padding-left:4px;" colspan="2">{{ $serial }}</td>
                     <td style="text-align:right;border: 1px solid black;padding-right:4px;"  colspan="2">Date of Registration</td>
-                    {{-- <td style="border: 1px solid black;padding-left:4px;border-right: solid 1px black;" colspan="2">{{ $date_of_registration }}</td> --}}
-                    <td style="border: 1px solid black;padding-left:4px;border-right: solid 1px black;" colspan="2">August 13, 2025</td>
+                    <td style="border: 1px solid black;padding-left:4px;border-right: solid 1px black;" colspan="2">{{ $date_of_registration }}</td>
+                    {{-- <td style="border: 1px solid black;padding-left:4px;border-right: solid 1px black;" colspan="2">August 13, 2025</td> --}}
                 </tr>
                 <tr>
                     <td style="text-align:right;border: 1px solid black;padding-right:4px;border-left: solid 1px black;" colspan="2">Days Absent:</td>
