@@ -39,6 +39,7 @@ use App\Models\Mid_report;
 use App\Models\MonthlyActivity;
 use App\Models\Student_Monthly_Activity;
 use App\Services\BillingService;
+use App\Models\User;
 use Illuminate\Support\Carbon;
 use Exception;
 use Illuminate\Support\Facades\Log;
@@ -764,6 +765,9 @@ class ReportController extends Controller
                 ->where('academic_year', $academic_year)
                 ->delete();
 
+            $nameUser = session('name_user');
+            $subjectName = Subject::where('id', $subjectId)->value('name_subject');
+            Log::info("User {$nameUser} ID {session('user_id')} Menghapus Scoring Status untuk mata pelajaran {$subjectName} pada kelas ID {$gradeId} untuk semester {$semester} dan tahun akademik {$academic_year}");
             session()->flash('after_decline_scoring');
 
             return redirect()->back();

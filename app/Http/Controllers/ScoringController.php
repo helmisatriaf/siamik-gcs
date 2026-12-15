@@ -161,7 +161,7 @@ class ScoringController extends Controller
             }
             
 
-            $status = [
+            $primaryStatus = [
                 'grade_id'      => $request->grade_id,
                 'subject_id'    => $request->subject_id,
                 'teacher_id'    => $request->subject_teacher,
@@ -171,7 +171,11 @@ class ScoringController extends Controller
                 'created_at'    => now()
             ];
 
-            Scoring_status::create($status);
+            $status = [
+                'updated_at'    => now(),
+            ];
+
+            Scoring_status::updateOrCreate($primaryStatus, $status);
 
             session()->flash('after_post_final_score');
 
@@ -264,7 +268,7 @@ class ScoringController extends Controller
             }
             
 
-            $status = [
+            $SecondaryStatus = [
                 'grade_id'      => $request->grade_id,
                 'subject_id'    => $request->subject_id,
                 'teacher_id'    => $request->subject_teacher,
@@ -274,7 +278,11 @@ class ScoringController extends Controller
                 'created_at'    => now()
             ];
 
-            Scoring_status::create($status);
+            $status = [
+                'updated_at'    => now(),
+            ];
+
+            Scoring_status::updateOrCreate($SecondaryStatus, $status);
 
             session()->flash('after_post_final_score');
 
@@ -417,7 +425,7 @@ class ScoringController extends Controller
             //     }
             // }
 
-            $status = [
+            $KindergartenStatus = [
                 'grade_id'      => $request->grade_id,
                 'subject_id'    => $request->subject_id,
                 'teacher_id'    => $request->subject_teacher,
@@ -427,7 +435,11 @@ class ScoringController extends Controller
                 'created_at'    => now()
             ];
 
-            Scoring_status::create($status);
+            $status = [
+                'updated_at'    => now()
+            ];
+
+            Scoring_status::updateOrCreate($KindergartenStatus, $status);
 
             session()->flash('after_post_final_score');
 
