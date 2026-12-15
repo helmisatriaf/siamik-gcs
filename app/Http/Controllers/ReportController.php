@@ -759,7 +759,7 @@ class ReportController extends Controller
             $academic_year = session('academic_year');
 
             Scoring_status::where('grade_id', $gradeId)
-                // ->where('subject_id', $subjectId)
+                ->where('subject_id', $subjectId)
                 // ->where('teacher_id', $teacherId)
                 ->where('semester', $semester)
                 ->where('academic_year', $academic_year)
@@ -767,7 +767,8 @@ class ReportController extends Controller
 
             $nameUser = session('name_user');
             $subjectName = Subject::where('id', $subjectId)->value('name_subject');
-            Log::info("User {$nameUser} ID {session('user_id')} Menghapus Scoring Status untuk mata pelajaran {$subjectName} pada kelas ID {$gradeId} untuk semester {$semester} dan tahun akademik {$academic_year}");
+            $userId = Auth::user()->id;
+            Log::info("User ID {$userId} - {$nameUser} Menghapus Scoring Status untuk mata pelajaran {$subjectName} pada kelas ID {$gradeId} untuk semester {$semester} dan tahun akademik {$academic_year}");
             session()->flash('after_decline_scoring');
 
             return redirect()->back();
