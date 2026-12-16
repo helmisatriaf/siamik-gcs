@@ -5235,7 +5235,7 @@ class ReportController extends Controller
                         'PE',
                         'IT',
                         'Financial Literacy',
-                        'PPKn',
+                        'Pendidikan Pancasila',
                         'Art and Craft',
                         'Health Education',
                         'Global Citizenship',
@@ -5253,7 +5253,7 @@ class ReportController extends Controller
                         'PE',
                         'IT',
                         'Financial Literacy',
-                        'PPKn',
+                        'Pendidikan Pancasila',
                         'Art and Craft',
                         'General Knowledge',
                         'Health Education',
@@ -5271,7 +5271,7 @@ class ReportController extends Controller
                         'PE',
                         'IT',
                         'Financial Literacy',
-                        'PPKn',
+                        'Pendidikan Pancasila',
                         'Art and Craft',
                         'General Knowledge',
                         'Global Citizenship',
@@ -5424,7 +5424,7 @@ class ReportController extends Controller
                     'IT',
                     'Financial Literacy',
                     'Art and Design',
-                    'PPKn',
+                    'Pendidikan Pancasila',
                     'IPS',
                     'Global Citizenship',
                 ];
@@ -5769,7 +5769,7 @@ class ReportController extends Controller
                 if ($student->grade_id === 5 || $student->grade_id === 6) {
                     $order = [
                         'Religion',
-                        'PPKn',
+                        'Pendidikan Pancasila',
                         'Character Building',
                         'Bahasa Indonesia',
                         'Mathematics',
@@ -5787,7 +5787,7 @@ class ReportController extends Controller
                 } else {
                     $order = [
                         'Religion',
-                        'PPKn',
+                        'Pendidikan Pancasila',
                         'Character Building',
                         'Bahasa Indonesia',
                         'Mathematics',
@@ -5818,7 +5818,7 @@ class ReportController extends Controller
             } elseif (strtolower($student->grade_name) === "secondary") {
                 $order = [
                     'Religion',
-                    'PPKn',
+                    'Pendidikan Pancasila',
                     'Character Building',
                     'Bahasa Indonesia',
                     'Mathematics',
@@ -6202,7 +6202,7 @@ class ReportController extends Controller
                 if ($student->grade_id === 5 || $student->grade_id === 6) {
                     $order = [
                         'Religion',
-                        'PPKn',
+                        'Pendidikan Pancasila',
                         'Character Building',
                         'Bahasa Indonesia',
                         'Mathematics',
@@ -6218,7 +6218,7 @@ class ReportController extends Controller
                 } else {
                     $order = [
                         'Religion',
-                        'PPKn',
+                        'Pendidikan Pancasila',
                         'Character Building',
                         'Bahasa Indonesia',
                         'Mathematics',
@@ -6234,7 +6234,7 @@ class ReportController extends Controller
             } elseif (strtolower($student->grade_name) === "secondary") {
                 $order = [
                     'Religion',
-                    'PPKn',
+                    'Pendidikan Pancasila',
                     'Character Building',
                     'Bahasa Indonesia',
                     'Mathematics',
@@ -8320,7 +8320,7 @@ class ReportController extends Controller
             if (strtolower($student->grade_name) === "primary") {
                 $order = [
                     'Religion',
-                    'PPKn',
+                    'Pendidikan Pancasila',
                     'Character Building',
                     'Bahasa Indonesia',
                     'Mathematics',
@@ -8348,7 +8348,7 @@ class ReportController extends Controller
             } elseif (strtolower($student->grade_name) === "secondary") {
                 $order = [
                     'Religion',
-                    'PPKn',
+                    'Pendidikan Pancasila',
                     'Character Building',
                     'Bahasa Indonesia',
                     'Mathematics',
@@ -8689,7 +8689,7 @@ class ReportController extends Controller
             if (strtolower($student->grade_name) === "primary") {
                 $order = [
                     'Religion',
-                    'PPKn',
+                    'Pendidikan Pancasila',
                     'Character Building',
                     'Bahasa Indonesia',
                     'Mathematics',
@@ -8704,7 +8704,7 @@ class ReportController extends Controller
             } elseif (strtolower($student->grade_name) === "secondary") {
                 $order = [
                     'Religion',
-                    'PPKn',
+                    'Pendidikan Pancasila',
                     'Character Building',
                     'Bahasa Indonesia',
                     'Mathematics',
@@ -8991,7 +8991,7 @@ class ReportController extends Controller
                         'PE',
                         'IT',
                         'Financial Literacy',
-                        'PPKn',
+                        'Pendidikan Pancasila',
                         'Art and Craft',
                         'Health Education',
                     ];
@@ -9008,7 +9008,7 @@ class ReportController extends Controller
                         'PE',
                         'IT',
                         'Financial Literacy',
-                        'PPKn',
+                        'Pendidikan Pancasila',
                         'Art and Craft',
                         'General Knowledge',
                         'Health Education',
@@ -9025,7 +9025,7 @@ class ReportController extends Controller
                         'PE',
                         'IT',
                         'Financial Literacy',
-                        'PPKn',
+                        'Pendidikan Pancasila',
                         'Art and Craft',
                         'General Knowledge',
                     ];
@@ -9174,7 +9174,7 @@ class ReportController extends Controller
                     'IT',
                     'Financial Literacy',
                     'Art and Design',
-                    'PPKn',
+                    'Pendidikan Pancasila',
                     'IPS',
                 ];
 
