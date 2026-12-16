@@ -29,10 +29,8 @@ $cambridge = 'data:image/' . $typecambridge . ';base64,' . base64_encode($dataca
             font-family: Arial, sans-serif;
             height: 100%;
             width: 100%;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
+            margin: 0 !important;
+            padding: 0 !mportant;
         }
 
         .normal{
@@ -43,6 +41,8 @@ $cambridge = 'data:image/' . $typecambridge . ';base64,' . base64_encode($dataca
             display: flex;
             flex-direction: column;
             min-height: 100vh;
+            margin: 0;
+            padding: 0;
         }
 
         * {
@@ -78,9 +78,19 @@ $cambridge = 'data:image/' . $typecambridge . ';base64,' . base64_encode($dataca
             bottom: 0;
             left: 0;
             width: 100%;
-            background-color: #fff; /* Sesuaikan dengan warna background */
-            padding: 10px 0;
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
             text-align: center;
+        }
+
+        .footer table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .footer td {
+            padding: 0;
         }
 
 
@@ -193,7 +203,7 @@ $cambridge = 'data:image/' . $typecambridge . ';base64,' . base64_encode($dataca
             </tr>
         </table>
 
-        <table style="margin-top:10px;">
+        <table>
             <tr>
                 <td style="font-size:10px;"><b>Absent</b></td>
                 <td style="font-size:10px;"><span class="noto-serif-sc-chinese" style="text-align:right">旷课</span>
@@ -251,9 +261,9 @@ $cambridge = 'data:image/' . $typecambridge . ';base64,' . base64_encode($dataca
                 <td style="padding:0px;text-align:center;"><span class="noto-serif-sc-chinese">家长签名</span></td>
             </tr>
             <tr>
-                <td style="height:30px;"></td>
-                <td style="height:30px;"></td>
-                <td style="height:30px;"></td>
+                <td style="height:25px;"></td>
+                <td style="height:25px;"></td>
+                <td style="height:25px;"></td>
             </tr>
             <tr>
                 <td style="font-size:10px;text-align:center;"><p><b>{{ $classTeacher['teacher_name'] }}</b></p></td>
