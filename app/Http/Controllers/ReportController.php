@@ -161,6 +161,7 @@ class ReportController extends Controller
                 ->leftJoin('teachers', 'teachers.id', '=', 'teacher_subjects.teacher_id')
                 ->where('grade_subjects.grade_id', $id)
                 ->where('grade_subjects.academic_year', session('academic_year'))
+                ->where('teacher_subjects.academic_year', session('academic_year'))
                 ->select(
                     'subjects.id as subject_id',
                     'teachers.id as teacher_id',
@@ -170,6 +171,7 @@ class ReportController extends Controller
                 ->orderBy('subjects.name_subject', 'asc')
                 ->get();
 
+            // dd($subject);
             $getIdTeacher = Teacher_grade::where('grade_id', $id)->value('teacher_id');
 
             $status = Teacher_subject::where('teacher_subjects.grade_id', $id)
@@ -224,6 +226,7 @@ class ReportController extends Controller
                 ->leftJoin('teachers', 'teachers.id', '=', 'teacher_subjects.teacher_id')
                 ->where('grade_subjects.grade_id', $id)
                 ->where('grade_subjects.academic_year', session('academic_year'))
+                ->where('teacher_subjects.academic_year', session('academic_year'))
                 ->select(
                     'subjects.id as subject_id',
                     'teachers.id as teacher_id',
@@ -1495,6 +1498,15 @@ class ReportController extends Controller
                 ];
             })->values()->all();
 
+
+            $checkScoreAttendance = $results->contains(function ($score) {
+                return $score->attendance !== null && $score->attendance !== '';
+            })
+            ? $results
+            : null;
+
+            // dd($checkScoreAttendance);
+
             $status = Sooa_status::where('grade_id', $grade->grade_id)
                 ->where('semester', $semester)
                 ->where('academic_year', $academic_year)
@@ -1507,6 +1519,7 @@ class ReportController extends Controller
                 'classTeacher' => $classTeacher,
                 'semester' => $semester,
                 'status' => $status,
+                'checkScoreAttendance' => $checkScoreAttendance,
             ];
 
             return view('components.report.sooa_primary')->with('data', $data);
