@@ -173,7 +173,7 @@
                                                 </td>
                                             @endforeach
                                             <td class="text-center">
-                                                <input name="remarks[{{ $student['student_id'] }}]" type="text" class="form-control" autocomplete="off" value="{{ $student['remarks'] }}">
+                                                <textarea class="summernote" name="remarks[{{ $student['student_id'] }}]" type="text" class="form-control" autocomplete="off">{{ $student['remarks'] }}</textarea>
                                             </td>
                                         @endforeach
                                         <input name="student_id[]" type="number" class="form-control d-none" id="student_id" value="{{ $student['student_id'] }}">
@@ -226,7 +226,7 @@
                                         @endforeach
                 
                                         <td class="text-center">
-                                            <input name="remarks[{{ $student['id'] }}]" type="text" class="form-control" autocomplete="off">
+                                            <textarea class="summernote" name="remarks[{{ $student['id'] }}]" type="text" class="form-control" autocomplete="off">
                                         </td>
                                         <input name="student_id[]" type="number" class="form-control d-none" value="{{ $student['id'] }}">
                                     </tr>
@@ -303,7 +303,7 @@
                                             @endforeach
             
                                             <td class="text-justify">
-                                                {{ $student['remarks'] }}
+                                                {!! $student['remarks'] !!}
                                             </td>
             
                                             @if ($data['status'] !== null)
@@ -380,6 +380,7 @@
 
 <link rel="stylesheet" href="{{asset('template')}}/plugins/sweetalert2-theme-bootstrap-4/bootstrap-4.min.css">
 <script src="{{asset('template')}}/plugins/sweetalert2/sweetalert2.min.js"></script>
+<script src={{asset('assets/vendors/summernote/summernote-lite.min.js')}}></script>
 
 <script>
     document.getElementById('confirmAccScoring').addEventListener('click', function() {
@@ -447,6 +448,33 @@
             });
         }
     });
+
+    $('.summernote').summernote({
+        tabsize: 2,
+        height: 200,
+        callbacks: {
+        onImageUpload: function(files) {
+            for (let i = 0; i < files.length; i++) {
+                uploadImage(files[i], this);
+            }
+        }
+        }
+    })
+    $("#hint").summernote({
+        height: 100,
+        toolbar: false,
+        placeholder: 'type with apple, orange, watermelon and lemon',
+        hint: {
+        words: ['apple', 'orange', 'watermelon', 'lemon'],
+        match: /\b(\w{1,})$/,
+        search: function(keyword, callback) {
+            callback($.grep(this.words, function(item) {
+                return item.indexOf(keyword) === 0;
+            }));
+        }
+        }
+    });
+   
 </script>
 
 

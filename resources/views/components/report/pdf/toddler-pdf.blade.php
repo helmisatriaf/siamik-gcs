@@ -26,7 +26,7 @@ $cambridge = 'data:image/' . $typecambridge . ';base64,' . base64_encode($dataca
         @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200..900&display=swap');
         
         @page {
-            margin: 0mm 10mm 5mm 10mm;
+            margin: 0mm 10mm 2mm 10mm;
         }
         body {
             font-family: Arial, sans-serif;
@@ -84,7 +84,7 @@ $cambridge = 'data:image/' . $typecambridge . ';base64,' . base64_encode($dataca
         
         .header {
             margin: 0;
-            /* margin-top: 35px; */
+            margin-top: 85px;
             width: 100%;
             text-align: center;
         }
@@ -132,7 +132,7 @@ $cambridge = 'data:image/' . $typecambridge . ';base64,' . base64_encode($dataca
         <!-- PAGE 1 -->
         <div class="header">
             <div style="padding-left:50px;padding-right:50px;">
-                <img src="<?= $logo ?>" style="width:100%;height:10%;" alt="Sample image">
+                {{-- <img src="<?= $logo ?>" style="width:100%;height:10%;" alt="Sample image"> --}}
             </div>
             @if ($mid == 0)
                 @if ($semester == 1)
@@ -172,7 +172,7 @@ $cambridge = 'data:image/' . $typecambridge . ';base64,' . base64_encode($dataca
                     <td style="padding:0px;text-align:left;width:30%;border: 1px solid black;padding-left:3px;font-size:11px;">Absent <span class="noto-serif-sc-chinese">缺席</span></td>
                     <td style="padding:0px;text-align:left;width:70%;border: 1px solid black;padding-left:3px;font-size:11px;">
                     @if ($attendance[0]['days_absent'] > 1)
-                        {{ $attendance[0]['days_absent']}} day(s)
+                        {{ $attendance[0]['days_absent']}} days
                     @else
                         {{ $attendance[0]['days_absent']}} day  
                     @endif
@@ -182,7 +182,7 @@ $cambridge = 'data:image/' . $typecambridge . ';base64,' . base64_encode($dataca
                     <td style="padding:0px;text-align:left;width:30%;border: 1px solid black;padding-left:3px;font-size:11px;">Permission <span class="noto-serif-sc-chinese">请求许可</span></td>
                     <td style="padding:0px;text-align:left;width:70%;border: 1px solid black;padding-left:3px;font-size:10px;"> 
                     @if ( $attendance[0]['permission'] > 1 )
-                    {{ $attendance[0]['permission']}} day(s)
+                    {{ $attendance[0]['permission']}} days
                     @else
                         {{ $attendance[0]['days_absent']}} day  
                     @endif
@@ -192,7 +192,7 @@ $cambridge = 'data:image/' . $typecambridge . ';base64,' . base64_encode($dataca
                     <td style="padding:0px;text-align:left;width:30%;border: 1px solid black;padding-left:3px;font-size:11px;">Sick <span class="noto-serif-sc-chinese">生病</span></td>
                     <td style="padding:0px;text-align:left;width:70%;border: 1px solid black;padding-left:3px;font-size:10px;"> 
                     @if ( $attendance[0]['sick'] > 1 )
-                        {{ $attendance[0]['sick'] }} day(s)
+                        {{ $attendance[0]['sick'] }} days
                     @else
                         {{ $attendance[0]['days_absent']}} day
                     @endif
@@ -569,13 +569,13 @@ $cambridge = 'data:image/' . $typecambridge . ';base64,' . base64_encode($dataca
         
 
         <!-- PAGE 2 -->
-        <div class="header">
+        <div>
             <table class="table">
                 <tr>
                     <td style="padding:0px;text-align:center;padding-bottom:15px;font-size:11px;" colspan="2">Remarks <span class="noto-serif-sc-chinese"><b>学期的评语</b></span></td>
                 </tr>
                 <tr>
-                    <td style="padding:0px;text-align:justify;border-bottom: 1px solid black;padding-bottom:8px;" colspan="2">{{$score->remarks}}</td>
+                    <td style="padding:0px;text-align:justify;border-bottom: 1px solid black;padding-bottom:8px;" colspan="2">{!! $score->remarks !!}</td>
                 </tr>
                 @if ($mid == 0)
                     @if ($semester == 2)
@@ -596,9 +596,9 @@ $cambridge = 'data:image/' . $typecambridge . ';base64,' . base64_encode($dataca
                 <tr>
                     <td style="padding:0px;text-align:center;font-size:11px;" colspan="2"><b>Head of Preschool and KG</b></td>
                 </tr>
-                <tr>
+                {{-- <tr>
                     <td style="padding:0px;text-align:center;padding-top:10px;font-size:12px;font-color:black;"colspan="2"><i>This report card is for internal circulation only.</i></td>
-                </tr>
+                </tr> --}}
                 {{-- <tr>
                     <td style="padding:0px;text-align:center;" colspan="2"><b><span class="noto-serif-sc-chinese">老师签名</span></b></td>
                 </tr> --}}
@@ -606,7 +606,7 @@ $cambridge = 'data:image/' . $typecambridge . ';base64,' . base64_encode($dataca
 
         </div>
         <div class="footer" style="margin-top: 10px;text-align:center;">
-            <img src="<?= $cambridge ?>" style="width:20%;height: auto;">
+            {{-- <img src="<?= $cambridge ?>" style="width:20%;height: auto;"> --}}
         </div>
         <!-- END PAGE 2 -->
     </div>
