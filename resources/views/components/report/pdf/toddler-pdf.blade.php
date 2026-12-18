@@ -636,10 +636,14 @@ $cambridge = 'data:image/' . $typecambridge . ';base64,' . base64_encode($dataca
                         <div style="width:40%;margin:0 auto;">
                             <div style="font-size:10px;">
                                 <b>
-                                    @if ($relation == null)
-                                        -
+                                    @if ($student->student_id == 463)
+                                        
                                     @else
-                                        {{ ucwords(strtolower($relation['relationship_name'])) }}
+                                        @if ($relation == null)
+                                            -
+                                        @else
+                                            {{ ucwords(strtolower($relation['relationship_name'])) }}
+                                        @endif
                                     @endif
                                 </b>
                             </div>

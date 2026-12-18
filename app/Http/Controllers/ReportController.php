@@ -4197,7 +4197,7 @@ class ReportController extends Controller
                 ->orderBy('students.name', 'asc')
                 ->get();
 
-            // dd($results);
+            // dd($student);
 
             $studentMonthlyActivity = Student_Monthly_Activity::join('students', 'students.id', '=', 'student_monthly_activities.student_id')
                 ->join('monthly_activities', 'monthly_activities.id', '=', 'student_monthly_activities.monthly_activity_id')
@@ -6559,6 +6559,7 @@ class ReportController extends Controller
             $student = Student::where('students.id', $id)
                 ->join('grades', 'grades.id', '=', 'students.grade_id')
                 ->select(
+                    'students.id as student_id',
                     'students.name as student_name',
                     'students.date_of_registration as date_of_registration',
                     'grades.name as grade_name',
@@ -6566,6 +6567,8 @@ class ReportController extends Controller
                     'grades.id as grade_id'
                 )
                 ->first();
+
+            // dd($student);
 
             $classTeacher = Teacher_grade::where('teacher_grades.grade_id', $student->grade_id)
                 ->join('teachers', 'teachers.id', 'teacher_grades.teacher_id')
