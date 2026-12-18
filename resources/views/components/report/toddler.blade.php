@@ -96,7 +96,7 @@
         <div class="card-body">
             <div style="overflow-x: auto;">
                 @if (session('role') == 'superadmin')
-                    <form id="confirmForm"  method="POST">
+                    <form id="confirmForm"  method="POST" action={{route('actionPostReportCardToddler')}}>
                 @elseif (session('role') == 'admin')
                     <form id="confirmForm" method="POST">
                 @elseif (session('role') == 'teacher')
@@ -307,20 +307,40 @@
                                             </td>
             
                                             @if ($data['status'] !== null)
-                                                @if ($data['mid'] == 0)
-                                                    <td>
-                                                        <a class="btn btn-primary btn"
-                                                            href="{{url('teacher/dashboard/report/toddler/print') . '/' . $student['student_id']}}">
-                                                            Print
-                                                        </a>
-                                                    </td>
+                                                @if(session('role') == 'superadmin' || session('role') == 'admin')
+                                                    @if ($data['mid'] == 0)
+                                                        <td>
+                                                            <td>
+                                                                <a class="btn btn-primary"
+                                                                    href="{{ url(session('role') . '/reports/report/toddler/print/' . $student['student_id']) }}">
+                                                                    Print
+                                                                </a>
+                                                            </td>
+                                                        </td>
+                                                    @else
+                                                        <td>
+                                                            <a class="btn btn-primary"
+                                                                    href="{{ url(session('role') . '/reports/report/mid/toddler/print/' . $student['student_id']) }}">
+                                                                    Print
+                                                                </a>
+                                                        </td>
+                                                    @endif
                                                 @else
-                                                    <td>
-                                                        <a class="btn btn-primary btn"
-                                                            href="{{url('teacher/dashboard/report/mid/toddler/print') . '/' . $student['student_id']}}">
-                                                            Print
-                                                        </a>
-                                                    </td>
+                                                    @if ($data['mid'] == 0)
+                                                        <td>
+                                                            <a class="btn btn-primary btn"
+                                                                href="{{url('teacher/dashboard/report/toddler/print') . '/' . $student['student_id']}}">
+                                                                Print
+                                                            </a>
+                                                        </td>
+                                                    @else
+                                                        <td>
+                                                            <a class="btn btn-primary btn"
+                                                                href="{{url('teacher/dashboard/report/mid/toddler/print') . '/' . $student['student_id']}}">
+                                                                Print
+                                                            </a>
+                                                        </td>
+                                                    @endif
                                                 @endif
                                             @endif
                                         @endforeach

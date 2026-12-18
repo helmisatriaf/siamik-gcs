@@ -585,7 +585,7 @@ $cambridge = 'data:image/' . $typecambridge . ';base64,' . base64_encode($dataca
                     @endif
                 @else 
                 @endif
-                <tr>
+                {{-- <tr>
                     <td style="height:90px;" colspan="2"></td>
                 </tr>
                 <tr>
@@ -595,7 +595,7 @@ $cambridge = 'data:image/' . $typecambridge . ';base64,' . base64_encode($dataca
                 </tr>
                 <tr>
                     <td style="padding:0px;text-align:center;font-size:11px;" colspan="2"><b>Head of Preschool and KG</b></td>
-                </tr>
+                </tr> --}}
                 {{-- <tr>
                     <td style="padding:0px;text-align:center;padding-top:10px;font-size:12px;font-color:black;"colspan="2"><i>This report card is for internal circulation only.</i></td>
                 </tr> --}}
@@ -603,8 +603,59 @@ $cambridge = 'data:image/' . $typecambridge . ';base64,' . base64_encode($dataca
                     <td style="padding:0px;text-align:center;" colspan="2"><b><span class="noto-serif-sc-chinese">老师签名</span></b></td>
                 </tr> --}}
             </table>
-
         </div>
+
+        <div class="footer">
+            <table class="table" style="width:100%;">
+                {{-- Baris 1: Teacher (kiri) & Principal (kanan) --}}
+                <tr>
+                    <td style="width:40%;padding:0px;text-align:center;vertical-align:bottom;height:90px;">
+                        <div style="font-size:10px;"><b>{{ $classTeacher['teacher_name'] }}</b></div>
+                        <div style="border-top:1px solid black;"></div>
+                    </td>
+                    <td style="width:20%;padding:0px;"></td>
+                    <td style="width:40%;padding:0px;text-align:center;vertical-align:bottom;height:90px;">
+                        <div style="font-size:10px;"><b>Yuliana Harijanto, B.Eng (Hons)</b></div>
+                        <div style="border-top:1px solid black;"></div>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding:0px;text-align:center;"><small><b>Teacher's Signature</b></small></td>
+                    <td style="padding:0px;"></td>
+                    <td style="padding:0px;text-align:center;"><small><b>Principal's Signature</b></small></td>
+                </tr>
+                <tr>
+                    <td style="padding:0px;text-align:center;"><span class="noto-serif-sc-chinese">老师签名</span></td>
+                    <td style="padding:0px;"></td>
+                    <td style="padding:0px;text-align:center;"><span class="noto-serif-sc-chinese">校长签名</span></td>
+                </tr>
+
+                {{-- Baris 2: Parent (tengah bawah) --}}
+                <tr>
+                    <td colspan="3" style="padding:0px;text-align:center;vertical-align:bottom;height:80px;">
+                        <div style="width:40%;margin:0 auto;">
+                            <div style="font-size:10px;">
+                                <b>
+                                    @if ($relation == null)
+                                        -
+                                    @else
+                                        {{ ucwords(strtolower($relation['relationship_name'])) }}
+                                    @endif
+                                </b>
+                            </div>
+                            <div style="border-top:1px solid black;"></div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="3" style="padding:0px;text-align:center;"><small><b>Parent's Signature</b></small></td>
+                </tr>
+                <tr>
+                    <td colspan="3" style="padding:0px;text-align:center;"><span class="noto-serif-sc-chinese">家长签名</span></td>
+                </tr>
+            </table>
+        </div>
+
         <div class="footer" style="margin-top: 10px;text-align:center;">
             {{-- <img src="<?= $cambridge ?>" style="width:20%;height: auto;"> --}}
         </div>

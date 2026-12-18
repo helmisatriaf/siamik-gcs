@@ -6640,6 +6640,11 @@ class ReportController extends Controller
                 ];
             })->values()->all();
 
+            $relation = Student_relationship::where('student_relations.student_id', $id)
+                ->join('relationships', 'relationships.id', '=', 'student_relations.relation_id')
+                ->select('relationships.name as relationship_name')
+                ->first();
+
             $academicYear = Master_academic::where('is_use', true)->value('academic_year');
 
             if ($semester == 1) {
@@ -6654,6 +6659,7 @@ class ReportController extends Controller
                     'monthlyAct'    => $monthlyActivity,
                     'countMA'       => count($monthlyActivity),
                     'scoreMonthly'  => $studentMonthlyActivity,
+                    'relation'      => $relation,
                 ];
             } elseif ($semester == 2) {
                 $data = [
@@ -6668,6 +6674,7 @@ class ReportController extends Controller
                     'monthlyAct'    => $monthlyActivity,
                     'countMA'       => count($monthlyActivity),
                     'scoreMonthly'  => $studentMonthlyActivity,
+                    'relation'      => $relation,
                 ];
             }
 
