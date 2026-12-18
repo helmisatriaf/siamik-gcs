@@ -346,7 +346,7 @@ $grade_name = $student->grade_name;
                                     @else   
                                         {{ $scores['subject_name'] }}
                                     @endif
-                                @elseif ( $student->student_id === 207 || $student->student_id === 206 || $student->student_id === 302)
+                                @elseif ( $student->student_id === 207 || $student->student_id === 206 || $student->student_id === 302 || $student->student_id === 66 || $student->student_id === 67 || $student->student_id === 58 || $student->student_id === 461 || $student->student_id === 64)
                                     @if ($scores['subject_name'] === "Chinese")
                                         Chinese-Lower
                                     @else   
