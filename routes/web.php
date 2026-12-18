@@ -682,6 +682,8 @@ Route::post('/subtitute-teacher', [ScheduleController::class, 'subtituteTeacher'
 
 Route::middleware(['auth.login', 'role:superadmin'])->prefix('/superadmin')->group(function () {
 
+   Route::post('report/toddler', [ScoringController::class, 'actionPostReportCardToddler'])->name('actionPostReportCardToddler');
+   
    Route::prefix('/teachers')->group(function () {
       Route::get('/', [TeacherController::class, 'index']);
       Route::post('/', [TeacherController::class, 'actionPost'])->name('actionSuperadminRegisterTeacher');
